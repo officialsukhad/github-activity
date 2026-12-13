@@ -1,0 +1,54 @@
+name: Rotating Activity Commit
+
+on:
+  schedule:
+    # Every 3 hours, at minute 17 (UTC); GitHub scheduling is best-effort.
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rotating-activity-main
+  cancel-in-progress: false
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test file rotation
+        run: python -m unittest discover -s tests -v
+
+      - name: Create the next rotating activity file
+        run: python scripts/rotate_activity.py
+
+      - name: Commit and push generated files
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The author email must be verified on the GitHub account.
+          git config user.name 'Sukhad Sahay'
+          git config user.email 'officialsukhad@gmail.com'
+
+          git add -A activity/
+          if git diff --cached --quiet; then
+            echo 'No activity changes to commit'
+            exit 0
+          fi
+
+          next=$(cat activity/counter.txt)
+          git commit -m "chore(activity): automated rotation ${next}/10 [skip ci]"
+          git push origin HEAD:main
