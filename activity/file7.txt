@@ -1,4 +1,0 @@
-Generated automatically by the GitHub activity rotation script.
-This is an automated activity record, not a human-authored code change.
-Cycle position: 7/10
-Generated at (UTC): 2026-12-14T16:11:06Z
