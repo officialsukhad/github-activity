@@ -38,7 +38,7 @@ for attempt in 1 2 3 4 5; do
 
   step="$(tr -d '\r\n' < activity/counter.txt)"
   git -c user.name="Sukhad Sahay" -c user.email="officialsukhad@gmail.com" \
-    commit -m "chore(activity): automated rotation $step/10 [skip ci]"
+    commit -m "chore(activity): automated rotation $step/10"
 
   if git push origin HEAD:refs/heads/main; then
     echo "Successfully pushed activity step $step/10"
