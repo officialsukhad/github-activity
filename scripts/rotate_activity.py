@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create numbered, automatically generated activity files in a 10-step cycle."""
+"""Create numbered activity files in a 10-step cycle (Ubuntu cron or manual Actions)."""
 from __future__ import annotations
 
 import re
@@ -23,7 +23,7 @@ def rotate(repo_root: Path) -> int:
         previous = 0
 
     if previous == 10:
-        # Preserve unrelated files, if any; delete just the ten rotated files.
+        # Preserve unrelated files: delete only the ten numbered rotation files.
         for path in activity.iterdir():
             if path.is_file() and FILE_PATTERN.fullmatch(path.name):
                 path.unlink()
@@ -32,8 +32,8 @@ def rotate(repo_root: Path) -> int:
     current = previous + 1
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     (activity / f"file{current}.txt").write_text(
-        "Generated automatically by GitHub Actions.\n"
-        "This is a scheduled activity record, not a human-authored code change.\n"
+        "Generated automatically by the GitHub activity rotation script.\n"
+        "This is an automated activity record, not a human-authored code change.\n"
         f"Cycle position: {current}/10\n"
         f"Generated at (UTC): {timestamp}\n",
         encoding="utf-8",
