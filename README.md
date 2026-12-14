@@ -4,7 +4,7 @@ Transparent, **automated** activity records committed to a separate repository. 
 
 ## Scheduling
 
-- **Ubuntu VPS cron**: the only automatic scheduler; run `bash scripts/commit_activity.sh` every three hours.
+- **Ubuntu VPS cron**: the only automatic scheduler; run `bash scripts/commit_activity.sh` every hour.
 - **GitHub Actions**: manual only. Click **Actions → Rotating Activity Commit → Run workflow** to rotate once on demand.
 - Both use the **same** `scripts/commit_activity.sh` helper and the `activity/counter.txt` tracked on remote `main`.
 
@@ -30,7 +30,7 @@ It creates `activity/file1.txt` through `activity/file10.txt`, then deletes thos
 4. Keep a **single** crontab entry (edit with `crontab -e`; schedule uses server-local time):
 
    ```cron
-   41 */3 * * * /usr/bin/flock -n "$HOME/.github-activity.lock" /bin/bash "$HOME/run-github-activity.sh" >> "$HOME/github-activity-cron.log" 2>&1
+   41 * * * * /usr/bin/flock -n "$HOME/.github-activity.lock" /bin/bash "$HOME/run-github-activity.sh" >> "$HOME/github-activity-cron.log" 2>&1
    ```
 
 5. Test: `~/run-github-activity.sh`. For logs: `tail -n 60 ~/github-activity-cron.log`.
