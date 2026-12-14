@@ -1,0 +1,37 @@
+name: GitHub Activity Commit Email
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    name: Email commit details to owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MONITOR_RESEND_API_KEY: ${{ secrets.MONITOR_RESEND_API_KEY }}
+      MONITOR_EMAIL_FROM: ${{ vars.MONITOR_EMAIL_FROM }}
+    steps:
+      - name: Check out commit history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Email details of pushed commits
+        if: github.event_name == 'push'
+        run: python scripts/commit_email.py --source push
+
+      - name: Send test notification about latest commit
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/commit_email.py --source test

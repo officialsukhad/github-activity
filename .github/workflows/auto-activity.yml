@@ -14,6 +14,9 @@ jobs:
   rotate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      MONITOR_RESEND_API_KEY: ${{ secrets.MONITOR_RESEND_API_KEY }}
+      MONITOR_EMAIL_FROM: ${{ vars.MONITOR_EMAIL_FROM }}
 
     steps:
       - name: Check out main
@@ -33,3 +36,8 @@ jobs:
       - name: Sync latest counter, rotate and push
         shell: bash
         run: bash scripts/commit_activity.sh
+
+      # GITHUB_TOKEN pushes do not trigger a second push workflow.
+      # Notify directly after a successful manual rotation instead.
+      - name: Email the manual commit details
+        run: python scripts/commit_email.py --source manual
