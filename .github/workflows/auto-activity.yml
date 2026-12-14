@@ -2,8 +2,8 @@ name: Rotating Activity Commit
 
 on:
   schedule:
-    # Every 3 hours, at minute 17 (UTC); GitHub scheduling is best-effort.
-    - cron: '17 */3 * * *'
+    # Every 3 hours, at minute 41 (UTC); GitHub scheduling is best-effort.
+    - cron: '41 */3 * * *'
   workflow_dispatch:
 
 permissions:
